@@ -8,13 +8,20 @@ def printPDFContentsToText(storage, outputFileName):
 
         print("Done!")
 
+def printPDFContentsToCSV(storage, outputFileName):
+        df = pd.DataFrame(storage)
+        df.to_csv(f"{outputFileName}.csv", index=False)
+        print("Done!")
+
 
 if __name__ == "__main__":
         user_interface.test()
         # filename = user_interface.promptUser()
         filename = "Fake_Payslip-05_22_2026.pdf"
         PDFTableItemsList = pdfProcessor(filename)
-        printPDFContentsToText(PDFTableItemsList, "testOutputs")
+        printPDFContentsToText(PDFTableItemsList, "testOutputsText")
+        printPDFContentsToCSV(PDFTableItemsList, "testOutputsCSV")
+
         listOfTables = makeTables(PDFTableItemsList)
         # printPDFContentsToText(listOfTables, "testOutputs")
         for item in listOfTables:
