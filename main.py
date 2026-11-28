@@ -11,7 +11,8 @@ def printPDFContentsToText(storage, outputFileName):
 
 if __name__ == "__main__":
         user_interface.test()
-        filename = user_interface.promptUser()
+        # filename = user_interface.promptUser()
+        filename = "Fake_Payslip-05_22_2026.pdf"
         PDFTableItemsList = pdfProcessor(filename)
         printPDFContentsToText(PDFTableItemsList, "testOutputs")
         listOfTables = makeTables(PDFTableItemsList)
