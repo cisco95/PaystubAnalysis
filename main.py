@@ -19,14 +19,18 @@ if __name__ == "__main__":
         # filename = user_interface.promptUser()
         filename = "Fake_Payslip-05_22_2026.pdf"
         PDFTableItemsList = pdfProcessor(filename)
-        printPDFContentsToText(PDFTableItemsList, "testOutputsText")
-        printPDFContentsToCSV(PDFTableItemsList, "testOutputsCSV")
+        # printPDFContentsToText(PDFTableItemsList, "testOutputsText")
+        # printPDFContentsToCSV(PDFTableItemsList, "testOutputsCSV")
 
         listOfTables = makeTables(PDFTableItemsList)
+        refinedTables = extractRelevantInfo(listOfTables)
+
         # printPDFContentsToText(listOfTables, "testOutputs")
-        for item in listOfTables:
-                print(f"Table Name: {item[0]}")
-                print(f"Table Data:\n {item[1]}")
+        for tableName, table in enumerate(refinedTables):
+                printPDFContentsToText(table, f"{tableName}")
+
+                # print(f"Table Name: {item[0]}")
+                # print(f"Table Data:\n {item[1]}")
         
 
 
