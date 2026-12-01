@@ -79,4 +79,4 @@ temp_relevantInfo = ["WAGES", "REFUNDS OR DEDUCTIONS", "TAX WITHHOLDING"]
 
 # 3. Identify and extract relevant information from the tables based on the important information listed above.
 def extractRelevantInfo(tables, relevantInfo=temp_relevantInfo):
-        
+        pass
